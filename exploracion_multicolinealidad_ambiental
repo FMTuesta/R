@@ -1,0 +1,90 @@
+datos<-read.csv("ambiente_nov-dic_2026.csv",
+                dec = ",",
+                na.strings = c("na", "")
+)
+
+str(datos)
+
+#install.packages("GGally")
+library(GGally)
+library(dplyr)
+
+# Seleccionar variables explicativas
+#Grupo 1. Cobertura y estructura de la vegetación
+vars_vegetacion <- datos %>%
+  select(
+    suelo_pct,
+    herbaceo_pct,
+    subarbustivo_pct,
+    arbustivo_pct,
+    arboreo_pct,
+    arboreo_alto_pct,
+    cob_canopia_pct
+  )
+
+# Matriz gráfica
+ggpairs(
+  vars_vegetacion,
+  upper = list(continuous = wrap("cor", method = "spearman")),
+  lower = list(continuous = wrap("points", alpha = 0.7)),
+  diag = list(continuous = "densityDiag")
+)
+
+#Grupo 2. Recursos florales
+vars_florales <- datos %>%
+  select(
+    herbaceo_flor_abundancia,
+    arbustivo_flor_abundancia,
+    herbaceo_flor_riqueza_cuadratas,
+    arbustivo_flor_riqueza_transectas,
+    riqueza_flor_total
+  )
+
+# Matriz gráfica
+ggpairs(
+  vars_florales,
+  upper = list(continuous = wrap("cor", method = "spearman")),
+  lower = list(continuous = wrap("points", alpha = 0.7)),
+  diag = list(continuous = "densityDiag"))
+
+#Grupo 3. Características del suelo y sendero
+
+vars_suelo<- datos %>%
+  select(
+    
+    roca_pct,
+    sendero_ancho,
+    sustrato,
+    arena_sendero,
+    tierra_sendero,
+    pedregosidad
+  )
+# Matriz gráfica
+ggpairs(
+  vars_suelo,
+  upper = list(continuous = wrap("cor", method = "spearman")),
+  lower = list(continuous = wrap("points", alpha = 0.7)),
+  diag = list(continuous = "densityDiag"))
+
+#Grupo 4. Variables microclimáticas
+
+vars_microclima <- datos %>%
+  select(
+    t_veg_luz,
+    t_veg_sombra,
+    t_litter_luz,
+    t_litter_sombra,
+    t_suelo_luz,
+    t_suelo_sombra,
+    v_viento,
+    temp_out,
+    temp_in,
+    hra
+  )
+
+# Matriz gráfica
+ggpairs(
+  vars_microclima,
+  upper = list(continuous = wrap("cor", method = "spearman")),
+  lower = list(continuous = wrap("points", alpha = 0.7)),
+  diag = list(continuous = "densityDiag"))
